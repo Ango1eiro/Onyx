@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+TestResults/
+
+# Базы KeePass не коммитим — кроме тестовой с выдуманными данными
+*.kdbx
+*.kdbx.tmp
+*.key
+*.keyx
+!test-data/test.kdbx

@@ -1,0 +1,18 @@
+# Раз в неделю Dependabot проверяет обновления и присылает pull request'ы.
+# Каждый такой PR проходит CI, поэтому видно, не сломало ли обновление сборку или тесты.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Пакеты тестов обновляем одним PR
+      test-packages:
+        patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "coverlet.*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

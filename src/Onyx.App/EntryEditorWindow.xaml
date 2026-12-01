@@ -1,0 +1,282 @@
+<ui:FluentWindow x:Class="Onyx.App.EntryEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:local="clr-namespace:Onyx.App"
+        Title="Запись" Width="620" Height="760" MinWidth="520" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True" WindowBackdropType="None" WindowCornerPreference="Round"
+        Background="{StaticResource Onyx.Graphite.Brush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13">
+    <DockPanel Background="{StaticResource Onyx.Graphite.Brush}">
+        <ui:TitleBar x:Name="TitleBarControl" DockPanel.Dock="Top" Title="Запись" ShowMinimize="False" ShowMaximize="False" Padding="16,0,0,0"/>
+
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource Onyx.OnyxBlack.Brush}" BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}"
+                BorderThickness="0,1,0,0" Padding="20,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Style="{StaticResource Onyx.Button.Primary}" IsDefault="True" Click="Save_Click" MinWidth="120" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Save20" FontSize="16" Margin="0,0,8,0"/>
+                            <TextBlock Text="Сохранить"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource Onyx.Button.Secondary}" IsCancel="True" MinWidth="100" HorizontalContentAlignment="Center" Content="Отмена"/>
+                </StackPanel>
+                <TextBlock x:Name="ErrorText" Foreground="{StaticResource Onyx.Error.Brush}" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Visibility="Collapsed" Margin="0,0,12,0"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,4,20,20">
+                <DockPanel>
+                    <CheckBox x:Name="FavoriteBox" DockPanel.Dock="Right" Content="В избранном" VerticalAlignment="Bottom" Margin="12,0,0,2"/>
+                    <StackPanel>
+                        <TextBlock Text="Название *" Style="{StaticResource Onyx.Text.FieldCaption}" Margin="0,4,0,4"/>
+                        <ui:TextBox x:Name="TitleBox" PlaceholderText="Например, Терминальный сервер"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <TextBlock Text="Группа (вложенность через «/»)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                <ComboBox x:Name="GroupBox" IsEditable="True"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Логин" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                        <ui:TextBox x:Name="UserBox" Icon="{ui:SymbolIcon Person20}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Пароль" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                        <DockPanel>
+                            <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon ArrowShuffle20}" Margin="6,0,0,0" Height="34"
+                                       ToolTip="Сгенерировать пароль" Click="Generate_Click"/>
+                            <ToggleButton x:Name="ShowPwd" DockPanel.Dock="Right" Style="{StaticResource Onyx.Button.Icon}" Margin="6,0,0,0" Height="34" Width="34"
+                                          Checked="ShowPwd_Changed" Unchecked="ShowPwd_Changed" ToolTip="Показать пароль">
+                                <ui:SymbolIcon x:Name="ShowPwdIcon" Symbol="Eye20" FontSize="16"/>
+                            </ToggleButton>
+                            <Grid>
+                                <PasswordBox x:Name="PwdBox" Height="34"/>
+                                <ui:TextBox x:Name="PwdText" Visibility="Collapsed" FontFamily="Cascadia Mono, Consolas"/>
+                            </Grid>
+                        </DockPanel>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="URL" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                <ui:TextBox x:Name="UrlBox" Icon="{ui:SymbolIcon Globe20}" PlaceholderText="https://"/>
+
+                <TextBlock Text="Метки (через запятую)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                <ui:TextBox x:Name="TagsBox" Icon="{ui:SymbolIcon Tag20}" PlaceholderText="Сервер, RDP, Прод"/>
+                <ItemsControl x:Name="TagSuggestions" Margin="0,6,0,0" ItemsPanel="{StaticResource Onyx.WrapPanel}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" Click="TagSuggestion_Click" Margin="0,0,4,4" Cursor="Hand" ToolTip="Добавить метку">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd" CornerRadius="10" Padding="8,1,8,2" Background="{StaticResource Onyx.ElevatedSurface.Brush}">
+                                            <TextBlock Text="{TemplateBinding Content}" FontSize="11" Foreground="{StaticResource Onyx.TextSecondary.Brush}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Onyx.AccentContainer.Brush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Margin="0,14,0,0" CornerRadius="8" Padding="14,4,14,14"
+                        Background="{StaticResource Onyx.DarkSlate.Brush}" BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}" BorderThickness="1">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <ui:SymbolIcon Symbol="Desktop20" FontSize="16" Foreground="{StaticResource Onyx.EntryRdp.Brush}" Margin="0,0,8,0"/>
+                            <TextBlock Text="Параметры RDP" Style="{StaticResource Onyx.Text.Section}"/>
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="130"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Хост (RDP.Host)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                            <TextBlock Grid.Column="2" Text="Порт (пусто = 3389)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                            <ui:TextBox x:Name="HostBox" Grid.Row="1" PlaceholderText="server.example или server:порт"/>
+                            <ui:TextBox x:Name="PortBox" Grid.Row="1" Grid.Column="2" PlaceholderText="3389"/>
+                            <TextBlock Grid.Row="2" Text="Домен (RDP.Domain)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                            <ui:TextBox x:Name="DomainBox" Grid.Row="3"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Параметры базы 1С: логин и пароль — из полей записи -->
+                <Border Margin="0,14,0,0" CornerRadius="8" Padding="14,4,14,14"
+                        Background="{StaticResource Onyx.DarkSlate.Brush}" BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}" BorderThickness="1">
+                    <StackPanel>
+                        <DockPanel Margin="0,10,0,0">
+                            <ComboBox x:Name="OneCKindBox" DockPanel.Dock="Right" Width="170" SelectionChanged="OneCKind_Changed">
+                                <ComboBoxItem Content="Не используется"/>
+                                <ComboBoxItem Content="Серверная"/>
+                                <ComboBoxItem Content="Файловая"/>
+                                <ComboBoxItem Content="Веб"/>
+                            </ComboBox>
+                            <local:KindIcon Kind="OneC" Size="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Параметры 1С" Style="{StaticResource Onyx.Text.Section}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <StackPanel x:Name="OneCPanel" Visibility="Collapsed">
+                            <Grid x:Name="OneCServerPanel">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Сервер (1С.Сервер)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                                <TextBlock Grid.Column="2" Text="Имя базы (1С.База)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                                <ui:TextBox x:Name="OneCServerBox" Grid.Row="1" PlaceholderText="srv1c или srv1c:1541"/>
+                                <ui:TextBox x:Name="OneCBaseBox" Grid.Row="1" Grid.Column="2" PlaceholderText="buh"/>
+                            </Grid>
+                            <StackPanel x:Name="OneCFilePanel">
+                                <TextBlock Text="Путь к базе (1С.Путь)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                                <ui:TextBox x:Name="OneCPathBox" PlaceholderText="C:\Базы\Бухгалтерия или \\сервер\папка"/>
+                            </StackPanel>
+                            <StackPanel x:Name="OneCWebPanel">
+                                <TextBlock Text="Адрес (1С.Адрес)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                                <ui:TextBox x:Name="OneCUrlBox" PlaceholderText="https://1c.example/buh"/>
+                            </StackPanel>
+                            <TextBlock Text="Версия платформы (1С.Версия)" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                            <ui:TextBox x:Name="OneCVersionBox" PlaceholderText="Например, 8.3.24.1548. Пусто — версия выбирается автоматически"/>
+                            <TextBlock Text="Способ входа" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="OneCManualLogin" Content="Ввод пароля вручную" GroupName="OneCLogin" IsChecked="True" Margin="0,0,20,0"
+                                             Checked="OneCLogin_Changed"/>
+                                <RadioButton x:Name="OneCAutoLogin" Content="Автоматический" GroupName="OneCLogin" Checked="OneCLogin_Changed"/>
+                            </StackPanel>
+                            <TextBlock x:Name="OneCLoginHint" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                       Text="Логин из записи подставляется в окно входа 1С, пароль копируется в буфер обмена — вставьте его (Ctrl+V)."/>
+                            <Border x:Name="OneCAutoWarning" Margin="0,8,0,0" Padding="10,8" CornerRadius="6" Visibility="Collapsed"
+                                    BorderBrush="{StaticResource Onyx.Warning.Brush}" BorderThickness="1">
+                                <DockPanel>
+                                    <ui:SymbolIcon Symbol="Warning20" FontSize="16" Foreground="{StaticResource Onyx.Warning.Brush}" Margin="0,0,8,0"
+                                                   VerticalAlignment="Top"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Onyx.Warning.Brush}"
+                                               Text="Пароль передаётся 1С в параметрах запуска и виден в свойствах её процесса, пока 1С открыта."/>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Доступ для ИИ-агентов: данные записи выдаются командой «onyx info» -->
+                <Border Margin="0,14,0,0" CornerRadius="8" Padding="14,12"
+                        Background="{StaticResource Onyx.DarkSlate.Brush}" BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}" BorderThickness="1">
+                    <StackPanel>
+                        <CheckBox x:Name="AiAccessBox" Checked="AiAccess_Changed" Unchecked="AiAccess_Changed">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Bot20" FontSize="16" Foreground="{StaticResource Onyx.SoftAmethyst.Brush}" Margin="0,0,8,0"/>
+                                <TextBlock Text="Доступ для ИИ-агентов" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </CheckBox>
+                        <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Text="ИИ-агент сможет получить данные записи командой «onyx info &lt;ссылка или id&gt;», пока Onyx разблокирован."/>
+                        <Border x:Name="AiAccessWarning" Margin="0,8,0,0" Padding="10,8" CornerRadius="6" Visibility="Collapsed"
+                                BorderBrush="{StaticResource Onyx.Warning.Brush}" BorderThickness="1">
+                            <DockPanel>
+                                <ui:SymbolIcon Symbol="Warning20" FontSize="16" Foreground="{StaticResource Onyx.Warning.Brush}" Margin="0,0,8,0" VerticalAlignment="Top"/>
+                                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Onyx.Warning.Brush}"
+                                           Text="Агент получит все данные записи, включая пароль и скрытые поля, и они попадут в контекст ИИ. Включайте только для тестовых баз и сервисов."/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <DockPanel Margin="0,16,0,6">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Onyx.Button.Secondary}" Padding="10,4" Click="AddField_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Add20" FontSize="14" Margin="0,0,6,0"/>
+                            <TextBlock Text="Добавить поле" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="Дополнительные поля (например, «PIN», «Телефон поддержки»)" Style="{StaticResource Onyx.Text.FieldCaption}"
+                               Margin="0" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <Border CornerRadius="8" Padding="10,8" Background="{StaticResource Onyx.DarkSlate.Brush}"
+                        BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}" BorderThickness="1">
+                    <StackPanel>
+                        <Grid x:Name="FieldsHeader" Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="1.6*"/>
+                                <ColumnDefinition Width="86"/>
+                                <ColumnDefinition Width="34"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Имя" Style="{StaticResource Onyx.Text.Label}"/>
+                            <TextBlock Grid.Column="2" Text="Значение" Style="{StaticResource Onyx.Text.Label}"/>
+                            <TextBlock Grid.Column="3" Text="Скрытое" Style="{StaticResource Onyx.Text.Label}" HorizontalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl x:Name="FieldsList" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="8"/>
+                                            <ColumnDefinition Width="1.6*"/>
+                                            <ColumnDefinition Width="86"/>
+                                            <ColumnDefinition Width="34"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ui:TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Имя поля"
+                                                    ClearButtonEnabled="False" Tag="name"/>
+                                        <ui:TextBox Grid.Column="2" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Значение"
+                                                    ClearButtonEnabled="False"/>
+                                        <ui:ToggleSwitch Grid.Column="3" IsChecked="{Binding IsProtected}" HorizontalAlignment="Center"
+                                                         ToolTip="Скрытое: значение не показывается в карточке и копируется с автоочисткой буфера"/>
+                                        <Button Grid.Column="4" Style="{StaticResource Onyx.Button.Icon}" Click="RemoveField_Click"
+                                                AutomationProperties.Name="Удалить поле" ToolTip="Удалить поле" HorizontalAlignment="Right">
+                                            <ui:SymbolIcon Symbol="Delete20" FontSize="16" Foreground="{StaticResource Onyx.Error.Brush}"/>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="NoFieldsText" Text="Полей пока нет — нажмите «Добавить поле»." FontSize="12" Margin="0,2,0,2"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Заметка" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+                <!-- Встроенный крестик WPF-UI стоит по центру по высоте; свой — справа вверху -->
+                <Grid>
+                    <ui:TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" TextAlignment="Left" MinHeight="80"
+                                VerticalContentAlignment="Top" ClearButtonEnabled="False" Padding="10,6,36,6"
+                                TextChanged="NotesBox_TextChanged"/>
+                    <Button x:Name="ClearNotesButton" Style="{StaticResource Onyx.Button.Icon}" Width="26" Height="26"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,6,0" Visibility="Collapsed"
+                            Click="ClearNotes_Click" AutomationProperties.Name="Очистить заметку" ToolTip="Очистить заметку">
+                        <ui:SymbolIcon Symbol="Dismiss16" FontSize="14"/>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</ui:FluentWindow>

@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="KeePassLib.Standard" Version="2.57.1" />
+  </ItemGroup>
+
+</Project>

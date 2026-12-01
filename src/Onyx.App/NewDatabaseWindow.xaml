@@ -1,0 +1,42 @@
+<ui:FluentWindow x:Class="Onyx.App.NewDatabaseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Новая база" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True" WindowBackdropType="None" WindowCornerPreference="Round"
+        Background="{StaticResource Onyx.Graphite.Brush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13">
+    <StackPanel Background="{StaticResource Onyx.Graphite.Brush}">
+        <ui:TitleBar Title="Новая база" ShowMinimize="False" ShowMaximize="False" Padding="16,0,0,0"/>
+        <StackPanel Margin="20,0,20,20">
+            <TextBlock Text="Файл базы" Style="{StaticResource Onyx.Text.FieldCaption}" Margin="0,0,0,4"/>
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon FolderOpen20}" Content="Выбрать…" Margin="6,0,0,0" Height="34" Click="Choose_Click"/>
+                <ui:TextBox x:Name="PathBox" IsReadOnly="True" PlaceholderText="Где создать файл .kdbx"/>
+            </DockPanel>
+
+            <TextBlock Text="Название базы" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+            <ui:TextBox x:Name="NameBox" Text="Доступы"/>
+
+            <TextBlock Text="Мастер-пароль" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+            <PasswordBox x:Name="Pwd1" Height="34"/>
+            <TextBlock Text="Повторите мастер-пароль" Style="{StaticResource Onyx.Text.FieldCaption}"/>
+            <PasswordBox x:Name="Pwd2" Height="34"/>
+
+            <Border Margin="0,14,0,0" CornerRadius="6" Padding="10,8" Background="{StaticResource Onyx.ElevatedSurface.Brush}">
+                <DockPanel>
+                    <ui:SymbolIcon Symbol="Info20" FontSize="16" Foreground="{StaticResource Onyx.Info.Brush}" Margin="0,0,8,0" VerticalAlignment="Top"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Text="Мастер-пароль нигде не сохраняется. Если его забыть, восстановить базу невозможно. Храните файл на облачном диске, а не в git и не в хранилище Obsidian."/>
+                </DockPanel>
+            </Border>
+            <TextBlock x:Name="ErrorText" Foreground="{StaticResource Onyx.Error.Brush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                <Button Style="{StaticResource Onyx.Button.Primary}" Content="Создать" IsDefault="True" Click="Ok_Click" MinWidth="110" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Onyx.Button.Secondary}" Content="Отмена" IsCancel="True" MinWidth="100" HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

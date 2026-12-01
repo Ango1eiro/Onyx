@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="Onyx.ObsidianBlack.Color">#0D0E14</Color>
+  <SolidColorBrush x:Key="Onyx.ObsidianBlack.Brush" Color="{StaticResource Onyx.ObsidianBlack.Color}" />
+  <Color x:Key="Onyx.OnyxBlack.Color">#15151F</Color>
+  <SolidColorBrush x:Key="Onyx.OnyxBlack.Brush" Color="{StaticResource Onyx.OnyxBlack.Color}" />
+  <Color x:Key="Onyx.Graphite.Color">#1D1E29</Color>
+  <SolidColorBrush x:Key="Onyx.Graphite.Brush" Color="{StaticResource Onyx.Graphite.Color}" />
+  <Color x:Key="Onyx.DarkSlate.Color">#252532</Color>
+  <SolidColorBrush x:Key="Onyx.DarkSlate.Brush" Color="{StaticResource Onyx.DarkSlate.Color}" />
+  <Color x:Key="Onyx.ElevatedSurface.Color">#30303F</Color>
+  <SolidColorBrush x:Key="Onyx.ElevatedSurface.Brush" Color="{StaticResource Onyx.ElevatedSurface.Color}" />
+  <Color x:Key="Onyx.OnyxBorder.Color">#3C3B4D</Color>
+  <SolidColorBrush x:Key="Onyx.OnyxBorder.Brush" Color="{StaticResource Onyx.OnyxBorder.Color}" />
+  <Color x:Key="Onyx.DeepAmethyst.Color">#52318C</Color>
+  <SolidColorBrush x:Key="Onyx.DeepAmethyst.Brush" Color="{StaticResource Onyx.DeepAmethyst.Color}" />
+  <Color x:Key="Onyx.RoyalViolet.Color">#7040CB</Color>
+  <SolidColorBrush x:Key="Onyx.RoyalViolet.Brush" Color="{StaticResource Onyx.RoyalViolet.Color}" />
+  <Color x:Key="Onyx.LumenPurple.Color">#9162E8</Color>
+  <SolidColorBrush x:Key="Onyx.LumenPurple.Brush" Color="{StaticResource Onyx.LumenPurple.Color}" />
+  <Color x:Key="Onyx.SoftAmethyst.Color">#B79AFA</Color>
+  <SolidColorBrush x:Key="Onyx.SoftAmethyst.Brush" Color="{StaticResource Onyx.SoftAmethyst.Color}" />
+  <Color x:Key="Onyx.CrystalLight.Color">#DCC9FF</Color>
+  <SolidColorBrush x:Key="Onyx.CrystalLight.Brush" Color="{StaticResource Onyx.CrystalLight.Color}" />
+  <Color x:Key="Onyx.TealGlow.Color">#36CFC1</Color>
+  <SolidColorBrush x:Key="Onyx.TealGlow.Brush" Color="{StaticResource Onyx.TealGlow.Color}" />
+  <Color x:Key="Onyx.TextPrimary.Color">#F1EFF7</Color>
+  <SolidColorBrush x:Key="Onyx.TextPrimary.Brush" Color="{StaticResource Onyx.TextPrimary.Color}" />
+  <Color x:Key="Onyx.TextSecondary.Color">#B6B2C5</Color>
+  <SolidColorBrush x:Key="Onyx.TextSecondary.Brush" Color="{StaticResource Onyx.TextSecondary.Color}" />
+  <Color x:Key="Onyx.TextMuted.Color">#827E94</Color>
+  <SolidColorBrush x:Key="Onyx.TextMuted.Brush" Color="{StaticResource Onyx.TextMuted.Color}" />
+  <Color x:Key="Onyx.TextDisabled.Color">#565364</Color>
+  <SolidColorBrush x:Key="Onyx.TextDisabled.Brush" Color="{StaticResource Onyx.TextDisabled.Color}" />
+  <Color x:Key="Onyx.TextLink.Color">#B79AFA</Color>
+  <SolidColorBrush x:Key="Onyx.TextLink.Brush" Color="{StaticResource Onyx.TextLink.Color}" />
+  <Color x:Key="Onyx.Success.Color">#42C995</Color>
+  <SolidColorBrush x:Key="Onyx.Success.Brush" Color="{StaticResource Onyx.Success.Color}" />
+  <Color x:Key="Onyx.Warning.Color">#E4B65E</Color>
+  <SolidColorBrush x:Key="Onyx.Warning.Brush" Color="{StaticResource Onyx.Warning.Color}" />
+  <Color x:Key="Onyx.Error.Color">#E5687C</Color>
+  <SolidColorBrush x:Key="Onyx.Error.Brush" Color="{StaticResource Onyx.Error.Color}" />
+  <Color x:Key="Onyx.Info.Color">#779BEF</Color>
+  <SolidColorBrush x:Key="Onyx.Info.Brush" Color="{StaticResource Onyx.Info.Color}" />
+  <Color x:Key="Onyx.EntryRdp.Color">#B79AFA</Color>
+  <SolidColorBrush x:Key="Onyx.EntryRdp.Brush" Color="{StaticResource Onyx.EntryRdp.Color}" />
+  <Color x:Key="Onyx.EntryServer.Color">#8899CF</Color>
+  <SolidColorBrush x:Key="Onyx.EntryServer.Brush" Color="{StaticResource Onyx.EntryServer.Color}" />
+  <Color x:Key="Onyx.EntryDatabase.Color">#9675E2</Color>
+  <SolidColorBrush x:Key="Onyx.EntryDatabase.Brush" Color="{StaticResource Onyx.EntryDatabase.Color}" />
+  <Color x:Key="Onyx.EntryWeb.Color">#779BEF</Color>
+  <SolidColorBrush x:Key="Onyx.EntryWeb.Brush" Color="{StaticResource Onyx.EntryWeb.Color}" />
+  <Color x:Key="Onyx.EntryPassword.Color">#C5BADF</Color>
+  <SolidColorBrush x:Key="Onyx.EntryPassword.Brush" Color="{StaticResource Onyx.EntryPassword.Color}" />
+  <Color x:Key="Onyx.EntrySsh.Color">#36CFC1</Color>
+  <SolidColorBrush x:Key="Onyx.EntrySsh.Brush" Color="{StaticResource Onyx.EntrySsh.Color}" />
+  <Color x:Key="Onyx.EntryLicense.Color">#B69DD5</Color>
+  <SolidColorBrush x:Key="Onyx.EntryLicense.Brush" Color="{StaticResource Onyx.EntryLicense.Color}" />
+  <Color x:Key="Onyx.EntryVpn.Color">#55BCA8</Color>
+  <SolidColorBrush x:Key="Onyx.EntryVpn.Brush" Color="{StaticResource Onyx.EntryVpn.Color}" />
+  <Color x:Key="Onyx.EntryApi.Color">#9C85E8</Color>
+  <SolidColorBrush x:Key="Onyx.EntryApi.Brush" Color="{StaticResource Onyx.EntryApi.Color}" />
+  <Color x:Key="Onyx.EntryNote.Color">#A9ACC5</Color>
+  <SolidColorBrush x:Key="Onyx.EntryNote.Brush" Color="{StaticResource Onyx.EntryNote.Color}" />
+  <Color x:Key="Onyx.EntryClient.Color">#B0A5CE</Color>
+  <SolidColorBrush x:Key="Onyx.EntryClient.Brush" Color="{StaticResource Onyx.EntryClient.Color}" />
+  <Color x:Key="Onyx.Entry1C.Color">#BC94F0</Color>
+  <SolidColorBrush x:Key="Onyx.Entry1C.Brush" Color="{StaticResource Onyx.Entry1C.Color}" />
+  <Color x:Key="Onyx.AccentContainer.Color">#523B76</Color>
+  <SolidColorBrush x:Key="Onyx.AccentContainer.Brush" Color="{StaticResource Onyx.AccentContainer.Color}" />
+  <Color x:Key="Onyx.SelectedSurface.Color">#483564</Color>
+  <SolidColorBrush x:Key="Onyx.SelectedSurface.Brush" Color="{StaticResource Onyx.SelectedSurface.Color}" />
+  <Color x:Key="Onyx.TealContainer.Color">#23433E</Color>
+  <SolidColorBrush x:Key="Onyx.TealContainer.Brush" Color="{StaticResource Onyx.TealContainer.Color}" />
+  <Color x:Key="Onyx.OnLightAccent.Color">#24183A</Color>
+  <SolidColorBrush x:Key="Onyx.OnLightAccent.Brush" Color="{StaticResource Onyx.OnLightAccent.Color}" />
+  <LinearGradientBrush x:Key="Onyx.Lumen.Gradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#52318C" Offset="0" />
+    <GradientStop Color="#B79AFA" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Onyx.BlackOnyx.Gradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#0D0E14" Offset="0" />
+    <GradientStop Color="#30303F" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Onyx.Crystal.Gradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#7040CB" Offset="0" />
+    <GradientStop Color="#36CFC1" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Onyx.Midnight.Gradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#15151F" Offset="0" />
+    <GradientStop Color="#35264F" Offset="1" />
+  </LinearGradientBrush>
+</ResourceDictionary>

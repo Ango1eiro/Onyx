@@ -1,0 +1,95 @@
+# Релиз: при отправке тега вида v1.2.3 собирает Onyx.exe в двух вариантах и публикует GitHub Release.
+#   Onyx-X.Y.Z-win-x64.zip       — со средой .NET внутри (сжатый), работает на любой Windows x64
+#   Onyx-X.Y.Z-win-x64-lite.zip  — без среды, нужен .NET 8 Desktop Runtime
+# Ручной запуск со страницы Actions — пробная сборка: архивы прикладываются к запуску, Release не создаётся.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия пробной сборки (X.Y.Z)'
+        default: '0.0.0'
+
+# Право записи нужно только чтобы создать Release и приложить файлы.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.ref_name }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v7
+
+      - name: Установить .NET 8
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Версия из тега
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq 'push') { $env:TAG.TrimStart('v') } else { $env:INPUT_VERSION }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Версия '$version' не похожа на 1.2.3" }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Тесты
+        run: dotnet test -c Release
+
+      - name: Сборка со средой .NET (сжатая)
+        shell: pwsh
+        run: >
+          dotnet publish src/Onyx.App -c Release -r win-x64 --self-contained
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:Version=$env:VERSION -o publish/full
+
+      - name: Сборка без среды .NET
+        shell: pwsh
+        run: >
+          dotnet publish src/Onyx.App -c Release -r win-x64 --self-contained false
+          -p:PublishSingleFile=true
+          -p:Version=$env:VERSION -o publish/lite
+
+      - name: Упаковать и посчитать SHA256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          foreach ($v in @(@{ Dir = 'full'; Suffix = '' }, @{ Dir = 'lite'; Suffix = '-lite' })) {
+            $zip = "dist/Onyx-$env:VERSION-win-x64$($v.Suffix).zip"
+            Compress-Archive -Path "publish/$($v.Dir)/Onyx.exe" -DestinationPath $zip
+            $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path $zip -Leaf)" | Out-File "$zip.sha256" -Encoding ascii
+          }
+          Get-ChildItem dist | ForEach-Object { '{0}  {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Создать GitHub Release
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          **Какой архив скачать**
+          - ``Onyx-$env:VERSION-win-x64.zip`` — работает на любой Windows 10/11 x64, ничего устанавливать не нужно.
+          - ``Onyx-$env:VERSION-win-x64-lite.zip`` — меньше по размеру, но нужен [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64).
+            Без него Onyx при запуске предложит его скачать.
+
+          Обе версии — одна и та же программа с общими настройками; можно заменить одну другой.
+          "@
+          gh release create $env:TAG (Get-ChildItem dist).FullName --title "Onyx $env:VERSION" --notes $notes --generate-notes
+
+      - name: Приложить архивы к пробному запуску
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: onyx-${{ env.VERSION }}
+          path: dist
+          retention-days: 7
