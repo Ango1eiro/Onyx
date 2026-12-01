@@ -13,7 +13,9 @@ using Microsoft.Win32;
 using Onyx.Core;
 using Onyx.Core.OneC;
 using Onyx.Core.Rdp;
+using Onyx.Core.Updates;
 using Onyx.Core.Vault;
+using System.Reflection;
 using Wpf.Ui.Controls;
 using Button = System.Windows.Controls.Button;
 using TextBlock = System.Windows.Controls.TextBlock;
@@ -80,7 +82,11 @@ public partial class MainWindow : FluentWindow
         GroupsColumn.Width = new GridLength(_settings.GroupsPanelWidth);
 
         DbPathBox.Text = _settings.LastDatabasePath ?? "";
-        Loaded += (_, _) => MasterPasswordBox.Focus();
+        Loaded += (_, _) =>
+        {
+            MasterPasswordBox.Focus();
+            _ = CheckForUpdatesAsync();
+        };
 
         _clipboard.Tick += left =>
         {
@@ -774,6 +780,57 @@ public partial class MainWindow : FluentWindow
             ShowError("Открываются только адреса http:// и https://.");
     }
 
+    // ---------- Обновления ----------
+
+    private UpdateInfo? _update;
+
+    /// <summary>Вариант сборки (full / lite) — задаётся при сборке в release.yml, см. OnyxFlavor в Onyx.App.csproj.</summary>
+    private static bool IsLiteBuild =>
+        typeof(MainWindow).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .Any(a => a.Key == "OnyxFlavor" && string.Equals(a.Value, "lite", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Спрашивает GitHub о новой версии и, если она есть, показывает плашку. Ошибки сети молча пропускаются.</summary>
+    private async Task CheckForUpdatesAsync()
+    {
+        if (!_settings.CheckForUpdates) return;
+        var current = typeof(MainWindow).Assembly.GetName().Version;
+        if (current == null) return;
+        var update = await UpdateChecker.CheckAsync(current, IsLiteBuild);
+        if (update == null || !_settings.CheckForUpdates) return;
+        _update = update;
+        UpdateText.Text = $"Доступна новая версия Onyx {update.Version.ToString(3)} (у вас {current.ToString(3)})";
+        UpdateDownloadLink.ToolTip = update.DownloadUrl;
+        UpdatePanel.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>Скрывает плашку, если проверку обновлений выключили в настройках.</summary>
+    private void ApplyUpdateSetting()
+    {
+        if (_settings.CheckForUpdates) return;
+        _update = null;
+        UpdatePanel.Visibility = Visibility.Collapsed;
+    }
+
+    // Ссылки строит UpdateChecker по шаблону репозитория; открывает и скачивает их браузер.
+    private void UpdateDownload_Click(object sender, RoutedEventArgs e)
+    {
+        if (_update != null) OpenInBrowser(_update.DownloadUrl);
+    }
+
+    private void UpdateNotes_Click(object sender, RoutedEventArgs e)
+    {
+        if (_update != null) OpenInBrowser(_update.ReleaseUrl);
+    }
+
+    /// <summary>Крестик: плашка скрывается до следующего запуска (ничего не запоминаем).</summary>
+    private void UpdateClose_Click(object sender, RoutedEventArgs e) => UpdatePanel.Visibility = Visibility.Collapsed;
+
+    private void OpenInBrowser(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex) { ShowError("Не удалось открыть браузер: " + ex.Message); }
+    }
+
     private void LinkMenu_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { ContextMenu: { } menu } b)
@@ -868,10 +925,14 @@ public partial class MainWindow : FluentWindow
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new SettingsWindow(_settings, _vault, ApplyBackground) { Owner = this };
+        var checkedUpdates = _settings.CheckForUpdates;
         if (dlg.ShowDialog() == true)
         {
             ApplySettings();
             TrySaveSettings();
+            ApplyUpdateSetting();
+            // Проверку только что включили — проверяем сразу, не дожидаясь следующего запуска.
+            if (_settings.CheckForUpdates && !checkedUpdates) _ = CheckForUpdatesAsync();
         }
         ApplyBackground(_settings.Background); // при «Отмене» вернётся прежний фон
         // Название базы меняется сразу (даже если настройки закрыли «Отменой»).

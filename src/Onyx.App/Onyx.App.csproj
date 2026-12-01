@@ -13,9 +13,16 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>Onyx</AssemblyName>
     <RootNamespace>Onyx.App</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.4.0</Version>
     <ApplicationIcon>Assets\onyx.ico</ApplicationIcon>
+    <!-- Вариант сборки: full — со средой .NET, lite — без неё. Задаётся в release.yml;
+         по нему проверка обновлений выбирает, какой архив предложить скачать. -->
+    <OnyxFlavor Condition="'$(OnyxFlavor)' == ''">full</OnyxFlavor>
   </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="OnyxFlavor" Value="$(OnyxFlavor)" />
+  </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\logo.png" />

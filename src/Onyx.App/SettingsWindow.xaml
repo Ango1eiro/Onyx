@@ -177,6 +177,21 @@
                 </StackPanel>
             </Border>
 
+            <StackPanel Orientation="Horizontal" Margin="0,14,0,8">
+                <ui:SymbolIcon Symbol="ArrowCircleDown20" FontSize="16" Foreground="{StaticResource Onyx.SoftAmethyst.Brush}" Margin="0,0,8,0"/>
+                <TextBlock Text="Обновления" Style="{StaticResource Onyx.Text.Section}"/>
+            </StackPanel>
+            <Border Style="{StaticResource SettingCard}">
+                <DockPanel>
+                    <ui:ToggleSwitch x:Name="CheckForUpdatesBox" DockPanel.Dock="Right"/>
+                    <StackPanel>
+                        <TextBlock Text="Проверять обновления при запуске"/>
+                        <TextBlock Style="{StaticResource Onyx.Text.Secondary}" TextWrapping="Wrap" Margin="0,2,12,0"
+                                   Text="Onyx спрашивает у GitHub номер последней версии и, если она новее, показывает ссылку на архив. Данные базы и настройки не передаются; скачивает файл браузер."/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
             <TextBlock x:Name="ErrorText" Foreground="{StaticResource Onyx.Error.Brush}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
             <DockPanel Margin="0,16,0,0">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">

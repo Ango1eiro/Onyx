@@ -14,11 +14,12 @@
     <Grid Background="{StaticResource Onyx.Window.Background}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Фон окна (выбирается в настройках); под строкой заголовка тоже -->
-        <Image x:Name="BackgroundImage" Grid.RowSpan="2" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"
+        <Image x:Name="BackgroundImage" Grid.RowSpan="3" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"
                IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
 
         <!-- ===== Строка заголовка: логотип, состояние базы, поиск, действия ===== -->
@@ -76,7 +77,28 @@
         </ui:TitleBar>
 
         <!-- ===== Экран блокировки ===== -->
-        <Grid x:Name="LockView" Grid.Row="1" Background="{StaticResource Onyx.Midnight.Gradient}">
+        <!-- ===== Плашка «Доступна новая версия» (проверка при запуске, если включена в настройках) ===== -->
+        <Border x:Name="UpdatePanel" Grid.Row="1" Visibility="Collapsed" Margin="12,0,12,8" CornerRadius="6" Padding="12,4,6,4"
+                Background="{StaticResource Onyx.AccentContainer.Brush}">
+            <DockPanel>
+            <!-- Крестик скрывает плашку до следующего запуска -->
+            <Button DockPanel.Dock="Right" Style="{StaticResource Onyx.Button.Icon}" Width="24" Height="24" VerticalAlignment="Center"
+                    Click="UpdateClose_Click" AutomationProperties.Name="Закрыть" ToolTip="Закрыть">
+                <ui:SymbolIcon Symbol="Dismiss16" FontSize="14" Foreground="{StaticResource Onyx.CrystalLight.Brush}"/>
+            </Button>
+            <StackPanel Orientation="Horizontal">
+                <ui:SymbolIcon Symbol="ArrowCircleDown20" FontSize="16" Foreground="{StaticResource Onyx.CrystalLight.Brush}"
+                               Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="UpdateText" Foreground="{StaticResource Onyx.CrystalLight.Brush}" VerticalAlignment="Center"/>
+                <Button x:Name="UpdateDownloadLink" Content="Скачать" Style="{StaticResource Onyx.Button.Link}" Margin="12,0,0,0"
+                        VerticalAlignment="Center" Click="UpdateDownload_Click"/>
+                <TextBlock Text="·" Foreground="{StaticResource Onyx.CrystalLight.Brush}" Margin="8,0" VerticalAlignment="Center"/>
+                <Button Content="Что нового" Style="{StaticResource Onyx.Button.Link}" VerticalAlignment="Center" Click="UpdateNotes_Click"/>
+            </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid x:Name="LockView" Grid.Row="2" Background="{StaticResource Onyx.Midnight.Gradient}">
             <Border Width="440" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40"
                     Background="{StaticResource Onyx.LockCard.Background}" BorderBrush="{StaticResource Onyx.OnyxBorder.Brush}"
                     BorderThickness="1" CornerRadius="12" Padding="32,28">
@@ -123,7 +145,7 @@
         </Grid>
 
         <!-- ===== Хранилище ===== -->
-        <Grid x:Name="VaultView" Grid.Row="1" Visibility="Collapsed" Margin="12,4,12,12">
+        <Grid x:Name="VaultView" Grid.Row="2" Visibility="Collapsed" Margin="12,4,12,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="GroupsColumn" Width="250" MinWidth="250"/>
                 <ColumnDefinition Width="12"/>
