@@ -49,6 +49,7 @@ jobs:
           dotnet publish src/Onyx.App -c Release -r win-x64 --self-contained
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true
+          -p:OnyxFlavor=full
           -p:Version=$env:VERSION -o publish/full
 
       - name: Сборка без среды .NET
@@ -56,6 +57,7 @@ jobs:
         run: >
           dotnet publish src/Onyx.App -c Release -r win-x64 --self-contained false
           -p:PublishSingleFile=true
+          -p:OnyxFlavor=lite
           -p:Version=$env:VERSION -o publish/lite
 
       - name: Упаковать и посчитать SHA256

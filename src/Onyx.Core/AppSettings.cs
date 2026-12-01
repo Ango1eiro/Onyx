@@ -13,6 +13,8 @@ public sealed class AppSettings
     public int RdpCredentialSeconds { get; set; } = 30;
     /// <summary>Добавлять папку Onyx в PATH пользователя, чтобы работала команда «onyx info» для ИИ-агентов.</summary>
     public bool CommandInPath { get; set; } = true;
+    /// <summary>При запуске спрашивать GitHub о новой версии (единственное обращение Onyx к сети).</summary>
+    public bool CheckForUpdates { get; set; } = true;
     /// <summary>Фон окна (идентификатор из набора приложения); null — фон по умолчанию.</summary>
     public string? Background { get; set; }
     /// <summary>Ширина правой панели (карточки записи), px.</summary>

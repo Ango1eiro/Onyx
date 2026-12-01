@@ -32,6 +32,7 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
         RdpBox.Text = settings.RdpCredentialSeconds.ToString();
         UpdateProtocolStatus();
         CommandInPathBox.IsChecked = settings.CommandInPath;
+        CheckForUpdatesBox.IsChecked = settings.CheckForUpdates;
         var exePath = Environment.ProcessPath;
         PathStatus.Text = exePath != null && PathRegistration.IsRegistered(exePath)
             ? "Сейчас: команда onyx установлена (" + PathRegistration.BinDir + ")."
@@ -110,6 +111,7 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
         _settings.RdpCredentialSeconds = rdp;
         _settings.LockOnWindowsLock = LockOnWinLockBox.IsChecked == true;
         _settings.LockOnMinimize = LockOnMinimizeBox.IsChecked == true;
+        _settings.CheckForUpdates = CheckForUpdatesBox.IsChecked == true;
         if (_settings.CommandInPath != (CommandInPathBox.IsChecked == true))
         {
             _settings.CommandInPath = CommandInPathBox.IsChecked == true;

@@ -32,7 +32,8 @@
 ## Структура
 - `src/Onyx.Core` — работа с базой (`VaultService`), ссылки (`OnyxLink`), RDP (`RdpConnector`, `CredentialStore`),
   запуск 1С (`OneCLauncher`, `OneCTarget`),
-  регистрация схемы, настройки, генератор паролей.
+  регистрация схемы, настройки, генератор паролей, проверка обновлений (`UpdateChecker`: только GET к GitHub API
+  и ссылки, собранные по шаблону репозитория; Onyx сам ничего не скачивает и не запускает).
 - `src/Onyx.App` — WPF-интерфейс (exe `Onyx.exe`), single instance + named pipe (запрос — ответ), буфер обмена,
   автоблокировка, команда `onyx info` для ИИ-агентов (`AgentCli`). В PATH пользователя добавляет
   `%LOCALAPPDATA%\Onyx\bin` с прокладками `onyx.cmd` (PowerShell/cmd) и `onyx` (Git Bash), которые вызывают
