@@ -13,8 +13,7 @@ public partial class SettingsWindow : Wpf.Ui.Controls.FluentWindow
     public SettingsWindow(AppSettings settings, VaultService? vault = null, Action<string>? previewBackground = null)
     {
         InitializeComponent();
-        var version = typeof(SettingsWindow).Assembly.GetName().Version;
-        VersionText.Text = version == null ? "" : $"Onyx {version.ToString(3)}";
+        VersionText.Text = $"Onyx {BuildInfo.DisplayVersion}";
         _settings = settings;
         _vault = vault;
         _previewBackground = previewBackground;
