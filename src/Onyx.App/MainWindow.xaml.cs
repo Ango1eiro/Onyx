@@ -15,7 +15,6 @@ using Onyx.Core.OneC;
 using Onyx.Core.Rdp;
 using Onyx.Core.Updates;
 using Onyx.Core.Vault;
-using System.Reflection;
 using Wpf.Ui.Controls;
 using Button = System.Windows.Controls.Button;
 using TextBlock = System.Windows.Controls.TextBlock;
@@ -784,18 +783,15 @@ public partial class MainWindow : FluentWindow
 
     private UpdateInfo? _update;
 
-    /// <summary>Вариант сборки (full / lite) — задаётся при сборке в release.yml, см. OnyxFlavor в Onyx.App.csproj.</summary>
-    private static bool IsLiteBuild =>
-        typeof(MainWindow).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .Any(a => a.Key == "OnyxFlavor" && string.Equals(a.Value, "lite", StringComparison.OrdinalIgnoreCase));
-
-    /// <summary>Спрашивает GitHub о новой версии и, если она есть, показывает плашку. Ошибки сети молча пропускаются.</summary>
+    /// <summary>
+    /// Спрашивает GitHub о новой версии и, если она есть, показывает плашку. Ошибки сети молча пропускаются.
+    /// Локальные (dev) сборки не проверяют: версии у них нет, сравнивать не с чем.
+    /// </summary>
     private async Task CheckForUpdatesAsync()
     {
-        if (!_settings.CheckForUpdates) return;
-        var current = typeof(MainWindow).Assembly.GetName().Version;
-        if (current == null) return;
-        var update = await UpdateChecker.CheckAsync(current, IsLiteBuild);
+        if (!_settings.CheckForUpdates || BuildInfo.IsDev) return;
+        var current = BuildInfo.Version;
+        var update = await UpdateChecker.CheckAsync(current, BuildInfo.IsLite);
         if (update == null || !_settings.CheckForUpdates) return;
         _update = update;
         UpdateText.Text = $"Доступна новая версия Onyx {update.Version.ToString(3)} (у вас {current.ToString(3)})";

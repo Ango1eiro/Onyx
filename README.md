@@ -111,7 +111,10 @@ git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
 
-Версия в `src/Onyx.App/Onyx.App.csproj` используется только при локальной сборке.
+Это и есть весь релиз: править версию в коде не нужно, она берётся из тега.
+Локальные сборки (`dotnet build`, `dotnet run`, `dotnet publish` без параметров) — dev: в настройках
+«Onyx dev», обновления не проверяются. Проверить плашку обновления локально можно, собрав с версией
+ниже последнего релиза: `-p:Version=0.3.0 -p:OnyxFlavor=full`.
 
 Настройки (без секретов) хранятся в `%APPDATA%\Onyx\settings.json`.
 Тестовая база с выдуманными данными — `test-data/test.kdbx`, см. `test-data/README.md`.

@@ -49,3 +49,6 @@ dotnet test
 dotnet run --project src/Onyx.App
 dotnet publish src/Onyx.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
+
+Релиз — только тег `vX.Y.Z` на `master` (`git tag vX.Y.Z` + `git push origin vX.Y.Z`): версия берётся из тега,
+в csproj её не правим. Локальные сборки — dev (`OnyxFlavor` не задан): «Onyx dev», без проверки обновлений.
